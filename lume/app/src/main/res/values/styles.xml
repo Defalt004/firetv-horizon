@@ -2,8 +2,8 @@
 <resources>
     <style name="Lume.RowTitle" parent="">
         <item name="android:fontFamily">@font/barlow_condensed_semibold</item>
-        <item name="android:textSize">17sp</item>
-        <item name="android:letterSpacing">0.14</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0.18</item>
         <item name="android:textAllCaps">true</item>
         <item name="android:textColor">@color/lume_ivory_dim</item>
     </style>
@@ -15,8 +15,8 @@
         <item name="android:gravity">center</item>
         <item name="android:maxLines">1</item>
         <item name="android:ellipsize">end</item>
-        <item name="android:paddingStart">8dp</item>
-        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
     </style>
 
     <style name="Lume.Pill" parent="">
@@ -46,15 +46,12 @@
         <item name="android:paddingStart">18dp</item>
     </style>
 
-    <!-- Dock: círculo de 52dp que vira pílula com o nome no foco. -->
+    <!-- Dock vertical na lateral esquerda: círculos de 48dp que acendem em ciano no foco. -->
     <style name="Lume.Dock" parent="">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">52dp</item>
-        <item name="android:minWidth">52dp</item>
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
         <item name="android:orientation">horizontal</item>
         <item name="android:gravity">center</item>
-        <item name="android:paddingStart">15dp</item>
-        <item name="android:paddingEnd">15dp</item>
         <item name="android:background">@drawable/dock_button</item>
         <item name="android:focusable">true</item>
         <item name="android:focusableInTouchMode">true</item>
@@ -72,17 +69,12 @@
     <style name="Lume.DockLabel" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginStart">10dp</item>
-        <item name="android:duplicateParentState">true</item>
-        <item name="android:fontFamily">@font/inter</item>
-        <item name="android:textSize">15sp</item>
-        <item name="android:textColor">@color/on_pill</item>
         <item name="android:visibility">gone</item>
     </style>
 
     <style name="Lume.HeroTitle" parent="">
         <item name="android:fontFamily">@font/barlow_condensed_semibold</item>
-        <item name="android:textSize">36sp</item>
+        <item name="android:textSize">38sp</item>
         <item name="android:textColor">@color/lume_ivory</item>
         <item name="android:maxLines">1</item>
         <item name="android:ellipsize">end</item>

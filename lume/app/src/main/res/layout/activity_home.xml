@@ -16,186 +16,286 @@
         android:layout_height="match_parent"
         android:visibility="gone" />
 
+    <!-- Novo layout: Barra lateral esquerda flutuante + Palco principal à direita -->
     <LinearLayout
         android:id="@+id/content"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipChildren="false"
-        android:orientation="vertical"
+        android:orientation="horizontal"
         android:paddingTop="22dp"
-        android:paddingBottom="14dp">
+        android:paddingBottom="18dp"
+        android:paddingStart="28dp"
+        android:paddingEnd="36dp">
 
+        <!-- Rail lateral esquerdo com atalhos do sistema -->
         <LinearLayout
-            android:id="@+id/topBar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="56dp"
-            android:paddingEnd="56dp">
+            android:id="@+id/shortcuts"
+            android:layout_width="74dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/rail_panel"
+            android:clipChildren="false"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="22dp"
+            android:paddingBottom="22dp">
 
-            <dev.lume.launcher.ui.ShinyClock
-                android:id="@+id/clock"
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/barlow_condensed_semibold"
-                android:format12Hour="HH:mm"
-                android:format24Hour="HH:mm"
-                android:includeFontPadding="false"
+                android:letterSpacing="0.16"
+                android:text="TV"
                 android:textColor="@color/lume_amber"
-                android:textSize="52sp" />
+                android:textSize="20sp" />
 
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="18dp"
-                android:orientation="vertical">
+            <View
+                android:layout_width="28dp"
+                android:layout_height="2dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/accent_bar" />
 
-                <TextView
-                    android:id="@+id/greeting"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/inter"
-                    android:textColor="@color/lume_ivory"
-                    android:textSize="17sp" />
-
-                <TextClock
-                    android:id="@+id/date"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/inter"
-                    android:format12Hour="EEEE, d 'de' MMMM"
-                    android:format24Hour="EEEE, d 'de' MMMM"
-                    android:textColor="@color/lume_ivory_dim"
-                    android:textSize="13sp" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- Nome do app em foco: troca com fade e subida curta. -->
-        <TextSwitcher
-            android:id="@+id/heroTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:paddingStart="56dp"
-            android:paddingEnd="56dp" />
-
-        <TextView
-            android:id="@+id/heroHint"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="56dp"
-            android:fontFamily="@font/inter"
-            android:text="@string/hero_hint"
-            android:textColor="@color/lume_ivory_dim"
-            android:textSize="12sp" />
-
-        <LinearLayout
-            android:id="@+id/favSection"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:clipChildren="false"
-            android:orientation="vertical">
-
-            <FrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="150dp"
-                android:clipChildren="false">
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/favRow"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:clipChildren="false"
-                    android:clipToPadding="false"
-                    android:orientation="horizontal"
-                    android:overScrollMode="never"
-                    android:paddingStart="46dp"
-                    android:paddingEnd="46dp" />
-
-                <TextView
-                    android:id="@+id/favEmpty"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
-                    android:layout_marginStart="56dp"
-                    android:fontFamily="@font/inter"
-                    android:text="@string/favorites_empty"
-                    android:textColor="@color/lume_ivory_dim"
-                    android:textSize="15sp"
-                    android:visibility="gone" />
-            </FrameLayout>
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/allSection"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:clipChildren="false"
-            android:orientation="vertical">
-
-            <TextView
-                style="@style/Lume.RowTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="56dp"
-                android:text="@string/row_all" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/allRow"
-                android:layout_width="match_parent"
-                android:layout_height="104dp"
-                android:clipChildren="false"
-                android:clipToPadding="false"
-                android:orientation="horizontal"
-                android:overScrollMode="never"
-                android:paddingStart="49dp"
-                android:paddingEnd="49dp" />
-        </LinearLayout>
-
-        <!-- Dock: círculos de vidro que viram pílula com o nome no foco. -->
-        <LinearLayout
-            android:id="@+id/shortcuts"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:clipChildren="false"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="56dp"
-            android:paddingEnd="56dp">
+            <View
+                android:layout_width="1dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
 
             <LinearLayout
                 android:id="@+id/shortcutSettings"
                 style="@style/Lume.Dock"
                 android:contentDescription="@string/shortcut_settings">
 
-                <ImageView style="@style/Lume.DockIcon" android:src="@drawable/ic_settings" />
+                <ImageView
+                    style="@style/Lume.DockIcon"
+                    android:src="@drawable/ic_settings" />
 
-                <TextView style="@style/Lume.DockLabel" android:text="@string/shortcut_settings" />
+                <TextView
+                    style="@style/Lume.DockLabel"
+                    android:text="@string/shortcut_settings" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/shortcutWifi"
                 style="@style/Lume.Dock"
-                android:layout_marginStart="12dp"
+                android:layout_marginTop="16dp"
                 android:contentDescription="@string/shortcut_wifi">
 
-                <ImageView style="@style/Lume.DockIcon" android:src="@drawable/ic_wifi" />
+                <ImageView
+                    style="@style/Lume.DockIcon"
+                    android:src="@drawable/ic_wifi" />
 
-                <TextView style="@style/Lume.DockLabel" android:text="@string/shortcut_wifi" />
+                <TextView
+                    style="@style/Lume.DockLabel"
+                    android:text="@string/shortcut_wifi" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/shortcutDownloader"
                 style="@style/Lume.Dock"
-                android:layout_marginStart="12dp"
+                android:layout_marginTop="16dp"
                 android:contentDescription="@string/shortcut_downloader">
 
-                <ImageView style="@style/Lume.DockIcon" android:src="@drawable/ic_download" />
+                <ImageView
+                    style="@style/Lume.DockIcon"
+                    android:src="@drawable/ic_download" />
 
-                <TextView style="@style/Lume.DockLabel" android:text="@string/shortcut_downloader" />
+                <TextView
+                    style="@style/Lume.DockLabel"
+                    android:text="@string/shortcut_downloader" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <!-- Palco principal -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="28dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:orientation="vertical">
+
+            <!-- Cabeçalho dividido: saudação e data à esquerda, relógio em destaque à direita -->
+            <LinearLayout
+                android:id="@+id/topBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="10dp"
+                android:paddingEnd="8dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/greeting"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/barlow_condensed_semibold"
+                        android:letterSpacing="0.06"
+                        android:textAllCaps="true"
+                        android:textColor="@color/lume_amber"
+                        android:textSize="18sp" />
+
+                    <TextClock
+                        android:id="@+id/date"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/inter"
+                        android:format12Hour="EEEE, d 'de' MMMM"
+                        android:format24Hour="EEEE, d 'de' MMMM"
+                        android:textColor="@color/lume_ivory_dim"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <FrameLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/clock_pill"
+                    android:paddingStart="20dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="20dp"
+                    android:paddingBottom="8dp">
+
+                    <dev.lume.launcher.ui.ShinyClock
+                        android:id="@+id/clock"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/barlow_condensed_semibold"
+                        android:format12Hour="HH:mm"
+                        android:format24Hour="HH:mm"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/lume_amber"
+                        android:textSize="48sp" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <!-- Spotlight do app em foco com barra de destaque lateral -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="14dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="5dp"
+                    android:layout_height="52dp"
+                    android:background="@drawable/accent_bar" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextSwitcher
+                        android:id="@+id/heroTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <TextView
+                        android:id="@+id/heroHint"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/hint_pill"
+                        android:fontFamily="@font/inter"
+                        android:paddingStart="10dp"
+                        android:paddingTop="3dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="3dp"
+                        android:text="@string/hero_hint"
+                        android:textColor="@color/lume_ivory_dim"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Fileira principal (Favoritos) -->
+            <LinearLayout
+                android:id="@+id/favSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:clipChildren="false"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Lume.RowTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginBottom="4dp"
+                    android:text="@string/row_favorites" />
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="156dp"
+                    android:clipChildren="false">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/favRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:clipChildren="false"
+                        android:clipToPadding="false"
+                        android:orientation="horizontal"
+                        android:overScrollMode="never"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="16dp" />
+
+                    <TextView
+                        android:id="@+id/favEmpty"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginStart="10dp"
+                        android:fontFamily="@font/inter"
+                        android:text="@string/favorites_empty"
+                        android:textColor="@color/lume_ivory_dim"
+                        android:textSize="15sp"
+                        android:visibility="gone" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <!-- Fileira secundária (Todos os apps) -->
+            <LinearLayout
+                android:id="@+id/allSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:clipChildren="false"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Lume.RowTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginBottom="4dp"
+                    android:text="@string/row_all" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/allRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="108dp"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:orientation="horizontal"
+                    android:overScrollMode="never"
+                    android:paddingStart="2dp"
+                    android:paddingEnd="16dp" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
@@ -205,7 +305,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
-        android:layout_marginEnd="56dp"
+        android:layout_marginEnd="44dp"
         android:layout_marginBottom="22dp"
         android:background="@drawable/menu_panel"
         android:fontFamily="@font/inter"
@@ -222,23 +322,23 @@
         android:id="@+id/menuScrim"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#B3000000"
+        android:background="#BF04070E"
         android:visibility="gone">
 
         <LinearLayout
             android:id="@+id/menuPanel"
-            android:layout_width="320dp"
+            android:layout_width="330dp"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:background="@drawable/menu_panel"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:padding="22dp">
 
             <TextView
                 android:id="@+id/menuTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
+                android:layout_marginBottom="12dp"
                 android:ellipsize="end"
                 android:fontFamily="@font/barlow_condensed_semibold"
                 android:maxLines="1"

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Ícone e texto sobre o botão: escuros no foco (pílula marfim), marfim fora dele. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:color="#FF14110D" android:state_focused="true" />
-    <item android:color="#E6F2EDE4" />
+    <item android:color="#FF060A13" android:state_focused="true" />
+    <item android:color="#E6F0F6FC" />
 </selector>

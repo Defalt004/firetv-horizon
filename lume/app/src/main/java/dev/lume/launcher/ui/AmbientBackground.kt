@@ -21,8 +21,8 @@ class AmbientBackground @JvmOverloads constructor(
     attrs: AttributeSet? = null,
 ) : View(context, attrs) {
 
-    private val base = Color.parseColor("#0A0A0D")
-    private var color = Color.parseColor("#FFB547")
+    private val base = Color.parseColor("#060A13")
+    private var color = Color.parseColor("#00E5FF")
     private val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private var animator: ValueAnimator? = null

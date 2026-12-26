@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="lume_bg">#FF0A0A0D</color>
-    <color name="lume_ivory">#FFF2EDE4</color>
-    <color name="lume_ivory_dim">#B3F2EDE4</color>
-    <color name="lume_amber">#FFFFB547</color>
-    <color name="lume_glass">#1FFFFFFF</color>
-    <color name="lume_glass_edge">#40FFFFFF</color>
+    <color name="lume_bg">#FF060A13</color>
+    <color name="lume_ivory">#FFF0F6FC</color>
+    <color name="lume_ivory_dim">#99CBD5E1</color>
+    <color name="lume_amber">#FF00E5FF</color>
+    <color name="lume_glass">#1A1E293B</color>
+    <color name="lume_glass_edge">#4D38BDF8</color>
 </resources>

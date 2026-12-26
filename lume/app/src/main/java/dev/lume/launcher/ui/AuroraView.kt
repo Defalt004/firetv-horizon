@@ -105,7 +105,7 @@ class AuroraView @JvmOverloads constructor(
         @Volatile var animate = true
         private var frozenTime = 0f
 
-        private var from = stopsFor(Color.parseColor("#FFB547"))
+        private var from = stopsFor(Color.parseColor("#00E5FF"))
         private var to = from
         private var mixStart = 0L
         private var mixDuration = 0L

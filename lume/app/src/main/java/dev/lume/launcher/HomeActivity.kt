@@ -225,21 +225,23 @@ class HomeActivity : Activity() {
         findViewById<View>(R.id.shortcutDownloader).setOnClickListener {
             repo.launchIntent("com.esaba.downloader")?.let(::startSafely)
         }
-        val amber = ContextCompat.getColor(this, R.color.lume_amber)
-        val dock = findViewById<android.view.ViewGroup>(R.id.shortcuts)
-        // O botão em foco cresce de círculo para pílula com o nome (250 ms entrando, 150 ms saindo).
-        val grow = android.transition.ChangeBounds().apply { interpolator = Motion.SMOOTH_OUT }
+        val accent = ContextCompat.getColor(this, R.color.lume_amber)
+        // Na barra lateral vertical, o botão em foco cresce suavemente sem deslocar o layout.
         listOf(R.id.shortcutSettings, R.id.shortcutWifi, R.id.shortcutDownloader).forEach { id ->
             val button = findViewById<android.view.ViewGroup>(id)
-            val label = button.getChildAt(1)
             button.setOnFocusChangeListener { _, has ->
+                val scale = if (has) 1.14f else 1f
                 if (Motion.enabled()) {
-                    grow.duration = if (has) Motion.FOCUS_IN else Motion.FOCUS_OUT
-                    android.transition.TransitionManager.beginDelayedTransition(dock, grow)
+                    button.animate().cancel()
+                    button.animate().scaleX(scale).scaleY(scale)
+                        .setDuration(if (has) Motion.FOCUS_IN else Motion.FOCUS_OUT)
+                        .setInterpolator(Motion.SMOOTH_OUT).start()
+                } else {
+                    button.scaleX = scale
+                    button.scaleY = scale
                 }
-                label.visibility = if (has) View.VISIBLE else View.GONE
                 if (has) {
-                    setAmbient(amber)
+                    setAmbient(accent)
                     setHero(button.contentDescription)
                     aurora?.setArt("dock", null)
                 }
